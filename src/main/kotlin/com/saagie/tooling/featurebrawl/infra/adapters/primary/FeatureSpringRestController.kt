@@ -28,7 +28,7 @@ class FeatureSpringRestController(@Autowired val featureManagement: FeatureManag
     }
 
     @PostMapping("feature/{featureid}/vote")
-    fun addFeature(@RequestBody vote: VoteAPI, @PathVariable featureid:String):Boolean {
+    fun vote(@RequestBody vote: VoteAPI, @PathVariable featureid:String):Boolean {
         return featureManagement.vote(featureid,vote.toVote())
     }
 
